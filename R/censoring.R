@@ -689,6 +689,11 @@
 #'   of the log-likelihood contributions), `loglik_change`, `shift` (per
 #'   parameter, in standard errors; `NULL` without covariance matrix),
 #'   `max_shift`, `nodes`, `nodes_reference` and `method`.
+#'
+#'   The `print()` method returns no value: it is called for the side
+#'   effect of printing the check to the console; `x` is returned invisibly.
+#' @param x An object of class `tc_cens_check`.
+#' @param ... Unused.
 #' @export
 tc_cens_check <- function(object, nodes = NULL) {
   .tc_check(object)
@@ -734,6 +739,7 @@ tc_cens_check <- function(object, nodes = NULL) {
             class = "tc_cens_check")
 }
 
+#' @rdname tc_cens_check
 #' @export
 print.tc_cens_check <- function(x, ...) {
   cat("Quadrature check (method \"", x$method, "\"): nodes ", paste(x$nodes, collapse = "/"),

@@ -15,8 +15,12 @@ tc_gradient(object, par = object$coefficients)
 \item{par}{Parameter vector on the unconstrained scale.}
 }
 \value{
-\code{tc_loglik()} returns the log-likelihood; \code{tc_gradient()} its
-gradient with respect to \code{par}.
+\code{tc_loglik()} returns a single number, the joint log-likelihood
+of the three responses (summed over the observations, with their
+weights, and without any smoothing penalty) evaluated at \code{par}.
+\code{tc_gradient()} returns a numeric vector of the same length as \code{par},
+named like the coefficients: the gradient (score) of that
+log-likelihood with respect to \code{par}.
 }
 \description{
 Evaluate the joint log-likelihood or its gradient at a parameter vector

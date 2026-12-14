@@ -305,7 +305,17 @@ tc_joint_logscore <- function(object) {
 #' `2 * pt(-sqrt((df + 1) * (1 - rho) / (1 + rho)), df + 1)`.
 #'
 #' @param object A `tricopula` fit.
-#' @return A 3 by 3 matrix.
+#' @return For the Gaussian and Student-t copulas, both functions return a
+#'   symmetric 3 by 3 numeric matrix with the response names as row and
+#'   column names: `tc_tau()` the pairwise Kendall's tau (between -1 and 1,
+#'   unit diagonal) and `tc_taildep()` the pairwise tail-dependence
+#'   coefficients (between 0 and 1: the limiting probability that one
+#'   response is extreme given that the other is; unit diagonal, and zero
+#'   off the diagonal for the Gaussian copula). For a PCC, `tc_tau()`
+#'   returns a named numeric vector, the sample-average Kendall's tau of
+#'   the three pairs of the vine, and `tc_taildep()` a data frame with
+#'   columns `pair`, `family`, `lower` and `upper` (the lower- and
+#'   upper-tail dependence coefficients) for the two unconditional pairs.
 #' @export
 tc_tau <- function(object) {
   .tc_check(object)
@@ -373,7 +383,10 @@ tc_taildep <- function(object) {
 #' @param object A `tricopula` fit.
 #' @param thresholds Numeric vector of three thresholds `(t1, t2, t3)`.
 #' @param newdata Optional data frame; defaults to the estimation sample.
-#' @return A numeric vector of joint probabilities.
+#' @return A numeric vector with one element per row of `newdata` (or of
+#'   the estimation sample): the fitted joint probability, between 0 and 1,
+#'   that all three responses lie at or below their thresholds given the
+#'   covariates of that row.
 #' @export
 tc_jointprob <- function(object, thresholds, newdata = NULL) {
   .tc_check(object)
@@ -465,7 +478,28 @@ tc_jointprob <- function(object, thresholds, newdata = NULL) {
 #' conservative screening tools, not exact tests.
 #'
 #' @param object A `tricopula` fit.
-#' @return An object of class `tc_diagnostics` (a list).
+#' @param x An object of class `tc_diagnostics`.
+#' @param ... Unused.
+#' @return An object of class `tc_diagnostics`, a list of single values
+#'   unless stated otherwise: `convergence` (optimizer code, 0 for
+#'   success), `newton_iterations` (Newton refinement steps after the
+#'   optimizer), `max_abs_gradient` (largest absolute score at the optimum;
+#'   close to 0 at a maximum), `hessian_min_eigenvalue`,
+#'   `hessian_max_eigenvalue` and `hessian_condition_number` (of the
+#'   observed information), `hessian_positive_definite` (logical; `TRUE` if
+#'   the information is positive definite, so that standard errors exist),
+#'   `logLik` and `logLik_ifm` (of the full ML fit and of the two-stage
+#'   start), `start_logLik_range` (spread of the log-likelihoods reached
+#'   from the different starts; near 0 when all starts agree),
+#'   `pit_ks_pvalue` (a named vector of the three Kolmogorov-Smirnov
+#'   p-values; small values point to a misspecified margin) and
+#'   `max_abs_score_correlation_gap` (largest gap between the fitted copula
+#'   correlations and those of the copula scores; for a PCC the largest
+#'   correlation of the normal scores of the Rosenblatt transforms, which
+#'   is 0 under a correct model).
+#'
+#'   The `print()` method returns no value: it is called for the side
+#'   effect of printing the diagnostics to the console; `x` is returned invisibly.
 #' @export
 tc_diagnostics <- function(object) {
   .tc_check(object)
@@ -503,6 +537,7 @@ tc_diagnostics <- function(object) {
   ), class = "tc_diagnostics")
 }
 
+#' @rdname tc_diagnostics
 #' @export
 print.tc_diagnostics <- function(x, ...) {
   cat("TriCopula diagnostics\n")

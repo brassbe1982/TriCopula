@@ -2,15 +2,41 @@
 % Please edit documentation in R/postestimation.R
 \name{tc_diagnostics}
 \alias{tc_diagnostics}
+\alias{print.tc_diagnostics}
 \title{Estimation and specification diagnostics}
 \usage{
 tc_diagnostics(object)
+
+\method{print}{tc_diagnostics}(x, ...)
 }
 \arguments{
 \item{object}{A \code{tricopula} fit.}
+
+\item{x}{An object of class \code{tc_diagnostics}.}
+
+\item{...}{Unused.}
 }
 \value{
-An object of class \code{tc_diagnostics} (a list).
+An object of class \code{tc_diagnostics}, a list of single values
+unless stated otherwise: \code{convergence} (optimizer code, 0 for
+success), \code{newton_iterations} (Newton refinement steps after the
+optimizer), \code{max_abs_gradient} (largest absolute score at the optimum;
+close to 0 at a maximum), \code{hessian_min_eigenvalue},
+\code{hessian_max_eigenvalue} and \code{hessian_condition_number} (of the
+observed information), \code{hessian_positive_definite} (logical; \code{TRUE} if
+the information is positive definite, so that standard errors exist),
+\code{logLik} and \code{logLik_ifm} (of the full ML fit and of the two-stage
+start), \code{start_logLik_range} (spread of the log-likelihoods reached
+from the different starts; near 0 when all starts agree),
+\code{pit_ks_pvalue} (a named vector of the three Kolmogorov-Smirnov
+p-values; small values point to a misspecified margin) and
+\code{max_abs_score_correlation_gap} (largest gap between the fitted copula
+correlations and those of the copula scores; for a PCC the largest
+correlation of the normal scores of the Rosenblatt transforms, which
+is 0 under a correct model).
+
+The \code{print()} method returns no value: it is called for the side
+effect of printing the diagnostics to the console; \code{x} is returned invisibly.
 }
 \description{
 Reports optimizer convergence, the size of the gradient at the optimum,

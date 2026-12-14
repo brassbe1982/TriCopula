@@ -2,15 +2,22 @@
 % Please edit documentation in R/censoring.R
 \name{tc_cens_check}
 \alias{tc_cens_check}
+\alias{print.tc_cens_check}
 \title{Accuracy of the quadrature of a fit with censored responses}
 \usage{
 tc_cens_check(object, nodes = NULL)
+
+\method{print}{tc_cens_check}(x, ...)
 }
 \arguments{
 \item{object}{A \code{tricopula} fit with censored responses.}
 
 \item{nodes}{Three node numbers of the reference; default twice those of
 the fit (at most 400).}
+
+\item{x}{An object of class \code{tc_cens_check}.}
+
+\item{...}{Unused.}
 }
 \value{
 An object of class \code{tc_cens_check}: a list with \code{table} (per
@@ -18,6 +25,9 @@ number of censored responses in a row: rows, largest and summed change
 of the log-likelihood contributions), \code{loglik_change}, \code{shift} (per
 parameter, in standard errors; \code{NULL} without covariance matrix),
 \code{max_shift}, \code{nodes}, \code{nodes_reference} and \code{method}.
+
+The \code{print()} method returns no value: it is called for the side
+effect of printing the check to the console; \code{x} is returned invisibly.
 }
 \description{
 Re-evaluates the log-likelihood and its gradient at the estimates with

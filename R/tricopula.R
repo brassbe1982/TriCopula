@@ -1024,8 +1024,12 @@ tricopula <- function(formulas, data, margins = c("gaussian", "lognormal", "gamm
 #'
 #' @param object A `tricopula` fit.
 #' @param par Parameter vector on the unconstrained scale.
-#' @return `tc_loglik()` returns the log-likelihood; `tc_gradient()` its
-#'   gradient with respect to `par`.
+#' @return `tc_loglik()` returns a single number, the joint log-likelihood
+#'   of the three responses (summed over the observations, with their
+#'   weights, and without any smoothing penalty) evaluated at `par`.
+#'   `tc_gradient()` returns a numeric vector of the same length as `par`,
+#'   named like the coefficients: the gradient (score) of that
+#'   log-likelihood with respect to `par`.
 #' @export
 tc_loglik <- function(object, par = object$coefficients) {
   .tc_check(object)
@@ -1048,6 +1052,9 @@ tc_gradient <- function(object, par = object$coefficients) {
 
 #' Methods for tricopula fits
 #'
+#' Standard extractor, summary and print methods for objects of class
+#' `tricopula` returned by [tricopula()].
+#'
 #' @param object,x A `tricopula` fit (or its summary).
 #' @param type For `vcov()`: `"hessian"` (inverse observed information; for
 #'   fits with penalized smooths the Bayesian covariance matrix
@@ -1061,6 +1068,36 @@ tc_gradient <- function(object, par = object$coefficients) {
 #' @param level Confidence level.
 #' @param parm Optional names or indices of the parameters to report.
 #' @param ... Unused.
+#' @return
+#' * `logLik()`: an object of class `logLik`, the maximized joint
+#'   log-likelihood of the three responses (a single number), with
+#'   attributes `df` (the number of estimated parameters, or the effective
+#'   degrees of freedom for fits with penalized smooths) and `nobs`. It is
+#'   used by [stats::AIC()] and [stats::BIC()].
+#' * `nobs()`: a single number, the number of observations used in the fit.
+#' * `vcov()`: a square numeric matrix with row and column names, the
+#'   estimated covariance matrix of the coefficients on the unconstrained
+#'   (link) scale, of the type chosen by `type`. Rows and columns of
+#'   parameters that are not identified (the degrees of freedom of a
+#'   Student-t copula at the Gaussian limit) are `NA`.
+#' * `confint()`: a numeric matrix with one row per coefficient (or per
+#'   element of `parm`) and two columns, the lower and upper limits of the
+#'   Wald confidence intervals on the unconstrained scale; the columns are
+#'   named by the tail probabilities, e.g. `"2.5 %"` and `"97.5 %"`. Use
+#'   [tc_dependence()] for intervals on the natural scale.
+#' * `summary()`: an object of class `summary.tricopula`, a list with the
+#'   `call`, `copula`, `margins`, `n`, `logLik`, `AIC`, `BIC`,
+#'   `convergence` (optimizer code, 0 for success), `max_abs_gradient`,
+#'   `coefficients` (a matrix with columns `Estimate`, `Std. Error`,
+#'   `z value` and `Pr(>|z|)`, the Wald tests of the coefficients),
+#'   `natural` (the data frame of [tc_dependence()]: scale, shape and
+#'   dependence parameters on their natural scale), `vcov_type`,
+#'   `correlation` (the fitted copula correlation matrix) and `df`, and
+#'   information on weights, truncation, censoring and smooth terms
+#'   (`NULL` where these are not used).
+#' * `print()` (both methods): no return value, called for the side effect
+#'   of printing the fit or its summary to the console; the object `x` is
+#'   returned invisibly.
 #' @name tricopula-methods
 NULL
 
@@ -1179,7 +1216,13 @@ vcov.tricopula <- function(object, type = NULL, ...) {
 #' @param level Confidence level.
 #' @param type Covariance type, `"hessian"` or `"sandwich"`; see
 #'   [tricopula-methods] for the default.
-#' @return A data frame with estimates, standard errors and interval limits.
+#' @return A data frame with one row per parameter (row names such as
+#'   `margin1_sigma`, `rho12`, `rho23|1` and `df`; for a PCC the pair
+#'   parameters `par..` and Kendall's tau `tau..` of the three pairs) and
+#'   columns `estimate` (on the natural scale; the sample average if the
+#'   parameter depends on covariates), `std.error` (delta-method standard
+#'   error), `lower` and `upper` (the interval limits). Standard errors and
+#'   limits are `NA` if the fit has no covariance matrix.
 #' @export
 tc_dependence <- function(object, level = 0.95, type = NULL) {
   .tc_check(object)

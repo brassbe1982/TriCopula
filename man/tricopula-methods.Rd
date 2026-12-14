@@ -44,6 +44,40 @@ default is \code{"hessian"}, except for fits with sampling weights (see
 
 \item{level}{Confidence level.}
 }
+\value{
+\itemize{
+\item \code{logLik()}: an object of class \code{logLik}, the maximized joint
+log-likelihood of the three responses (a single number), with
+attributes \code{df} (the number of estimated parameters, or the effective
+degrees of freedom for fits with penalized smooths) and \code{nobs}. It is
+used by \code{\link[stats:AIC]{stats::AIC()}} and \code{\link[stats:BIC]{stats::BIC()}}.
+\item \code{nobs()}: a single number, the number of observations used in the fit.
+\item \code{vcov()}: a square numeric matrix with row and column names, the
+estimated covariance matrix of the coefficients on the unconstrained
+(link) scale, of the type chosen by \code{type}. Rows and columns of
+parameters that are not identified (the degrees of freedom of a
+Student-t copula at the Gaussian limit) are \code{NA}.
+\item \code{confint()}: a numeric matrix with one row per coefficient (or per
+element of \code{parm}) and two columns, the lower and upper limits of the
+Wald confidence intervals on the unconstrained scale; the columns are
+named by the tail probabilities, e.g. \code{"2.5 \%"} and \code{"97.5 \%"}. Use
+\code{\link[=tc_dependence]{tc_dependence()}} for intervals on the natural scale.
+\item \code{summary()}: an object of class \code{summary.tricopula}, a list with the
+\code{call}, \code{copula}, \code{margins}, \code{n}, \code{logLik}, \code{AIC}, \code{BIC},
+\code{convergence} (optimizer code, 0 for success), \code{max_abs_gradient},
+\code{coefficients} (a matrix with columns \code{Estimate}, \verb{Std. Error},
+\verb{z value} and \verb{Pr(>|z|)}, the Wald tests of the coefficients),
+\code{natural} (the data frame of \code{\link[=tc_dependence]{tc_dependence()}}: scale, shape and
+dependence parameters on their natural scale), \code{vcov_type},
+\code{correlation} (the fitted copula correlation matrix) and \code{df}, and
+information on weights, truncation, censoring and smooth terms
+(\code{NULL} where these are not used).
+\item \code{print()} (both methods): no return value, called for the side effect
+of printing the fit or its summary to the console; the object \code{x} is
+returned invisibly.
+}
+}
 \description{
-Methods for tricopula fits
+Standard extractor, summary and print methods for objects of class
+\code{tricopula} returned by \code{\link[=tricopula]{tricopula()}}.
 }

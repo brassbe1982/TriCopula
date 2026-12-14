@@ -13,7 +13,17 @@ tc_taildep(object)
 \item{object}{A \code{tricopula} fit.}
 }
 \value{
-A 3 by 3 matrix.
+For the Gaussian and Student-t copulas, both functions return a
+symmetric 3 by 3 numeric matrix with the response names as row and
+column names: \code{tc_tau()} the pairwise Kendall's tau (between -1 and 1,
+unit diagonal) and \code{tc_taildep()} the pairwise tail-dependence
+coefficients (between 0 and 1: the limiting probability that one
+response is extreme given that the other is; unit diagonal, and zero
+off the diagonal for the Gaussian copula). For a PCC, \code{tc_tau()}
+returns a named numeric vector, the sample-average Kendall's tau of
+the three pairs of the vine, and \code{tc_taildep()} a data frame with
+columns \code{pair}, \code{family}, \code{lower} and \code{upper} (the lower- and
+upper-tail dependence coefficients) for the two unconditional pairs.
 }
 \description{
 With covariate-dependent dependence both functions use the

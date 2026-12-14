@@ -14,7 +14,10 @@ tc_jointprob(object, thresholds, newdata = NULL)
 \item{newdata}{Optional data frame; defaults to the estimation sample.}
 }
 \value{
-A numeric vector of joint probabilities.
+A numeric vector with one element per row of \code{newdata} (or of
+the estimation sample): the fitted joint probability, between 0 and 1,
+that all three responses lie at or below their thresholds given the
+covariates of that row.
 }
 \description{
 Computes \code{P(Y1 <= t1, Y2 <= t2, Y3 <= t3 | x)} for each covariate row.

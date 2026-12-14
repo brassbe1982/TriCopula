@@ -15,7 +15,13 @@ tc_dependence(object, level = 0.95, type = NULL)
 \link{tricopula-methods} for the default.}
 }
 \value{
-A data frame with estimates, standard errors and interval limits.
+A data frame with one row per parameter (row names such as
+\code{margin1_sigma}, \code{rho12}, \code{rho23|1} and \code{df}; for a PCC the pair
+parameters \code{par..} and Kendall's tau \code{tau..} of the three pairs) and
+columns \code{estimate} (on the natural scale; the sample average if the
+parameter depends on covariates), \code{std.error} (delta-method standard
+error), \code{lower} and \code{upper} (the interval limits). Standard errors and
+limits are \code{NA} if the fit has no covariance matrix.
 }
 \description{
 Delta-method standard errors and Wald intervals for the marginal

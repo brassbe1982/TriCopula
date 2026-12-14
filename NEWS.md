@@ -1,3 +1,19 @@
+# TriCopula 0.17.7
+
+Documentation only, in answer to the CRAN review of 0.17.5; no change to
+the package code, estimates or defaults.
+- Every exported function and method now documents its return value
+  (`\value`): the class and structure of the output and what it means.
+  New `\value` section for the methods of `tricopula` fits
+  (`?"tricopula-methods"`: `logLik()`, `nobs()`, `vcov()`, `confint()`,
+  `summary()`, `print()`); the `print()` methods of `tc_bootstrap`,
+  `tc_cens_check` and `tc_diagnostics` objects are documented with their
+  constructors and say that they are called for printing and return `x`
+  invisibly. The descriptions of the results of `tc_diagnostics()`,
+  `tc_tau()`, `tc_taildep()` (including the PCC case), `tc_jointprob()`,
+  `tc_loglik()`, `tc_gradient()` and `tc_dependence()` are more detailed.
+- Includes the changes of 0.17.6 (not released on CRAN).
+
 # TriCopula 0.17.6
 
 No change to the package code.

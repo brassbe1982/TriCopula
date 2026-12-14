@@ -307,6 +307,8 @@
 #'   session, so results do not depend on `cl`).
 #' @param cl Optional cluster from [parallel::makeCluster()] on which the
 #'   refits are run; the package must be installed on the workers.
+#' @param x An object of class `tc_bootstrap`.
+#' @param ... Unused.
 #' @return An object of class `tc_bootstrap`: a list with `coefficients` and
 #'   `natural` (data frames with the estimate, bootstrap standard error,
 #'   percentile interval and, for comparison, the model-based standard
@@ -361,6 +363,9 @@
 #'   column of the data (not a transformation inside the formula). For fits
 #'   with smooth terms both bootstraps keep the spline bases (knots) of the
 #'   original fit, so the coefficients of the replicates are comparable.
+#'
+#'   The `print()` method returns no value: it is called for the side
+#'   effect of printing the bootstrap tables to the console; `x` is returned invisibly.
 #' @export
 tc_bootstrap <- function(object, B = 200L, type = c("parametric", "nonparametric"),
                          level = 0.95, seed = NULL, cl = NULL,
@@ -466,6 +471,7 @@ tc_bootstrap <- function(object, B = 200L, type = c("parametric", "nonparametric
                  level = level), class = "tc_bootstrap")
 }
 
+#' @rdname tc_bootstrap
 #' @export
 print.tc_bootstrap <- function(x, ...) {
   cat("TriCopula", x$type, "bootstrap:", x$B, "samples,", x$failures,

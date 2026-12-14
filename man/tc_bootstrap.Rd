@@ -2,6 +2,7 @@
 % Please edit documentation in R/bootstrap.R
 \name{tc_bootstrap}
 \alias{tc_bootstrap}
+\alias{print.tc_bootstrap}
 \title{Bootstrap standard errors and confidence intervals}
 \usage{
 tc_bootstrap(
@@ -16,6 +17,8 @@ tc_bootstrap(
   thresholds = NULL,
   newdata = NULL
 )
+
+\method{print}{tc_bootstrap}(x, ...)
 }
 \arguments{
 \item{object}{A \code{tricopula} fit.}
@@ -75,6 +78,10 @@ or a matrix with three columns, for joint probabilities
 and joint probabilities are evaluated; defaults to the estimation data.
 Joint probabilities cost one trivariate integral per distinct row and
 bootstrap sample, so pass a small \code{newdata} with \code{thresholds}.}
+
+\item{x}{An object of class \code{tc_bootstrap}.}
+
+\item{...}{Unused.}
 }
 \value{
 An object of class \code{tc_bootstrap}: a list with \code{coefficients} and
@@ -99,4 +106,7 @@ The parametric bootstrap requires each response to be a plain
 column of the data (not a transformation inside the formula). For fits
 with smooth terms both bootstraps keep the spline bases (knots) of the
 original fit, so the coefficients of the replicates are comparable.
+
+The \code{print()} method returns no value: it is called for the side
+effect of printing the bootstrap tables to the console; \code{x} is returned invisibly.
 }
