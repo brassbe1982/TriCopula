@@ -37,6 +37,16 @@ Changes made:
 
 * Local: Windows 11 x64 (build 26300), R 4.6.2 (2026-10-29 ucrt),
   `R CMD check --as-cran` on the tarball built by `R CMD build`.
+* win-builder, R-devel (2026-12-12 r91071 ucrt): 1 NOTE (new submission;
+  possibly misspelled words, see below).
+* GitHub Actions (`R CMD check --as-cran --no-manual`, complete test suite
+  with `NOT_CRAN = "true"`), run 10 of
+  <https://github.com/brassbe1982/TriCopula/actions>:
+  - Ubuntu, R-devel, R 4.6.2 and R 4.5.3: OK
+  - Windows Server, R-devel, R 4.6.2 and R 4.5.3: OK
+  - macOS (arm64), R 4.5.3: OK
+  - macOS, R 4.6.2 and R-devel: not run; GitHub had no macOS runner
+    available for these jobs.
 
 ## R CMD check results
 
@@ -50,7 +60,8 @@ Changes made:
 
 Words in DESCRIPTION that a spell checker may flag are proper names
 (Aas, Czado, Frigessi, Bakken, Marra, Radice, Clayton, Gumbel, Frank, Joe,
-Pareto, Dagum, Singh, Maddala) or terms of the field (copula, C-vine).
+Pareto, Dagum, Singh, Maddala) or terms of the field (trivariate, copula,
+C-vine).
 
 ## Timing
 
