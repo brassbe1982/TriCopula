@@ -44,9 +44,7 @@ Changes made:
   <https://github.com/brassbe1982/TriCopula/actions>:
   - Ubuntu, R-devel, R 4.6.2 and R 4.5.3: OK
   - Windows Server, R-devel, R 4.6.2 and R 4.5.3: OK
-  - macOS (arm64), R 4.5.3: OK
-  - macOS, R 4.6.2 and R-devel: not run; GitHub had no macOS runner
-    available for these jobs.
+  - macOS (arm64), R-devel, R 4.6.2 and R 4.5.3: OK
 
 ## R CMD check results
 
